@@ -1,6 +1,4 @@
-# Inversión de dependencias
-
-[← Volver al índice](../README.md) · [Anterior: Capas y dependencias](02-capas-y-dependencias.md) · [Siguiente: Organización por funcionalidades](04-organizacion-por-funcionalidad.md)
+# 🔌 Inversión de dependencias
 
 La inversión de dependencias consiste en hacer que la lógica de negocio dependa de contratos o abstracciones, en lugar de tecnologías concretas.
 
@@ -8,7 +6,7 @@ En Arquitectura Limpia, las capas internas definen lo que necesitan y las capas 
 
 **Ejemplo:** un caso de uso necesita guardar un usuario. En lugar de depender directamente de SQLite, utiliza el contrato `UserRepository`. Una implementación externa cumple ese contrato y guarda los datos en SQLite.
 
-## 1. Definir el contrato
+## 1️⃣ Definir el contrato
 
 ```ts
 // application/ports/user-repository.ts
@@ -20,7 +18,7 @@ export interface UserRepository {
 }
 ```
 
-## 2. Usar el contrato en el caso de uso
+## 2️⃣ Usar el contrato en el caso de uso
 
 ```ts
 // application/use-cases/register-user.ts
@@ -39,7 +37,7 @@ export class RegisterUser {
 }
 ```
 
-## 3. Implementar el contrato en infraestructura
+## 3️⃣ Implementar el contrato en infraestructura
 
 ```ts
 // infrastructure/sqlite-user-repository.ts
@@ -57,7 +55,7 @@ export class SqliteUserRepository implements UserRepository {
 
 En este ejemplo, la implementación es ilustrativa: imprime un mensaje y no persiste datos realmente.
 
-## 4. Conectar las piezas al iniciar la aplicación
+## 4️⃣ Conectar las piezas al iniciar la aplicación
 
 ```ts
 // main.ts
@@ -69,3 +67,7 @@ await registerUser.execute("Mauricio");
 ```
 
 Así, la base de datos puede cambiar sin modificar el caso de uso, siempre que la nueva implementación cumpla el mismo contrato.
+
+---
+
+⬅️ Anterior: [🧅 Capas y regla de dependencia](02-capas-y-dependencias.md) · 🧭 [Índice](../README.md) · Siguiente: [🧩 Organización por funcionalidades](04-organizacion-por-funcionalidad.md)
