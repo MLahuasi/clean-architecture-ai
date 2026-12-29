@@ -1,8 +1,6 @@
-# Capas y regla de dependencia
+# 🧅 Capas y regla de dependencia
 
-[← Volver al índice](../README.md) · [Anterior: Fundamentos](01-fundamentos.md) · [Siguiente: Inversión de dependencias](03-inversion-de-dependencias.md)
-
-## Círculos y límites arquitectónicos
+## ⭕ Círculos y límites arquitectónicos
 
 Los círculos concéntricos representan límites arquitectónicos que separan las responsabilidades del software según su nivel de abstracción. Su objetivo es proteger las reglas de negocio de los detalles tecnológicos, favoreciendo el bajo acoplamiento, la mantenibilidad, la capacidad de evolución y la facilidad para realizar pruebas.
 
@@ -55,7 +53,7 @@ En esta capa se define qué es válido y qué no. Por ejemplo:
 
 Contiene las entidades, los comportamientos y las reglas fundamentales del negocio. Es la capa más interna y no depende de aplicaciones, frameworks ni infraestructura.
 
-## Regla de dependencia
+## ➡️ Regla de dependencia
 
 Las dependencias del código fuente siempre deben apuntar hacia las capas internas: el exterior conoce al núcleo.
 
@@ -68,7 +66,6 @@ flowchart TD
 
 Las capas internas no deben conocer ni depender de las externas. Cuando el flujo de ejecución necesita comunicarse con el exterior, se utilizan abstracciones e inversión de dependencias.
 
-## Continuar
+---
 
-- [Inversión de dependencias: ejemplo práctico](03-inversion-de-dependencias.md)
-- [Organización por funcionalidades](04-organizacion-por-funcionalidad.md)
+⬅️ Anterior: [🧠 Fundamentos](01-fundamentos.md) · 🧭 [Índice](../README.md) · Siguiente: [🔌 Inversión de dependencias](03-inversion-de-dependencias.md)
